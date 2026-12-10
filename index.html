@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>System Alert — Simulation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Courier New", Courier, monospace;
+      background: #090909;
+      color: #f3eeee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center, #261010 0, #100b0b 42%, #070707 78%);
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      content: "";
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        rgb(255 255 255 / 3%) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+    }
+
+    main {
+      width: min(760px, calc(100% - 36px));
+      padding: clamp(24px, 6vw, 56px);
+      border: 1px solid #8e2424;
+      background: rgb(10 8 8 / 92%);
+      box-shadow: 0 0 36px rgb(210 20 20 / 18%), inset 0 0 30px rgb(120 0 0 / 8%);
+      text-align: center;
+      animation: flicker 5s infinite;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ff5252;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff3030;
+      box-shadow: 0 0 12px #ff3030;
+      content: "";
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 26px 0 18px;
+      color: #ff4545;
+      font-size: clamp(2rem, 8vw, 4.4rem);
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-shadow: 3px 0 #551111, -3px 0 #210707, 0 0 24px rgb(255 0 0 / 38%);
+      animation: glitch 4s infinite;
+    }
+
+    .message {
+      margin: 0 auto;
+      max-width: 590px;
+      color: #e5dddd;
+      font-size: clamp(1rem, 2.8vw, 1.28rem);
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 72px;
+      height: 1px;
+      margin: 30px auto 20px;
+      background: #a52c2c;
+    }
+
+    .disclaimer {
+      margin: 0;
+      color: #c9a7a7;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes flicker {
+      0%, 96%, 98%, 100% { opacity: 1; }
+      97% { opacity: 0.78; }
+      99% { opacity: 0.9; }
+    }
+
+    @keyframes glitch {
+      0%, 94%, 96%, 100% { transform: translateX(0); }
+      95% { transform: translateX(2px); }
+      97% { transform: translateX(-2px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="status">System alert · simulation</div>
+    <h1>YOU ARE SEEN</h1>
+    <p class="message">
+      I know every movements, every touch, every actions and every swipe you do on your screen.
+      So please be honest because all of your actions is monitored and recorded.
+      Once you've been caught, consider yourself failed.
+    </p>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="disclaimer">
+      Incase do you want to know how I get your info. It is easy. General Science Group Chat. So be mindful!
+    </p>
+  </main>
+</body>
+</html>
